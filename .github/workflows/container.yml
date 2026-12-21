@@ -63,6 +63,9 @@ jobs:
           file: ./Dockerfile
           platforms: linux/amd64,linux/arm64,linux/386,linux/arm/v7
           pull: true
+          # Weekly scheduled run rebuilds without layer cache, so Alpine package
+          # updates (e.g. oniguruma) land even if the PHP base image is unchanged.
+          no-cache: ${{ github.event_name == 'schedule' }}
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
